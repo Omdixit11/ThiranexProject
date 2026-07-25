@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales & Revenue Analysis Dashboard</title>
+    <meta name="description" content="A premium dashboard for analyzing sales and revenue data.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class='bx bx-bar-chart-square'></i>
+                <h2>Thiranex</h2>
+            </div>
+            <nav class="menu">
+                <a href="#" class="active"><i class='bx bx-grid-alt'></i> Dashboard</a>
+                <a href="#"><i class='bx bx-line-chart'></i> Analytics</a>
+                <a href="#"><i class='bx bx-cart'></i> Products</a>
+                <a href="#"><i class='bx bx-cog'></i> Settings</a>
+            </nav>
+            <div class="upload-section">
+                <p>Upload Data File</p>
+                <div class="file-upload">
+                    <label for="dataFile" class="upload-btn">
+                        <i class='bx bx-upload'></i> Choose CSV
+                    </label>
+                    <input type="file" id="dataFile" accept=".csv" />
+                </div>
+                <small id="fileNameDisplay">No file selected</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="search-bar">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search..." id="searchInput">
+                </div>
+                <div class="user-profile">
+                    <div class="notification"><i class='bx bx-bell'></i><span class="badge">3</span></div>
+                    <img src="https://ui-avatars.com/api/?name=User&background=6366f1&color=fff" alt="User">
+                </div>
+            </header>
+
+            <div class="dashboard-header">
+                <h1>Sales & Revenue Overview</h1>
+                <div class="date-filter">
+                    <select id="dateRangeSlicer">
+                        <option value="all">All Time</option>
+                        <option value="ytd">Year to Date</option>
+                        <option value="q1">Q1</option>
+                        <option value="q2">Q2</option>
+                        <option value="q3">Q3</option>
+                        <option value="q4">Q4</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="kpi-icon revenue"><i class='bx bx-dollar'></i></div>
+                    <div class="kpi-details">
+                        <p>Total Revenue</p>
+                        <h3 id="kpiTotalRevenue">$0.00</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon sales"><i class='bx bx-cart-alt'></i></div>
+                    <div class="kpi-details">
+                        <p>Total Sales</p>
+                        <h3 id="kpiTotalSales">0</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon products"><i class='bx bx-package'></i></div>
+                    <div class="kpi-details">
+                        <p>Top Product</p>
+                        <h3 id="kpiTopProduct">-</h3>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon growth"><i class='bx bx-trending-up'></i></div>
+                    <div class="kpi-details">
+                        <p>Avg Order Value</p>
+                        <h3 id="kpiAvgOrderValue">$0.00</h3>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-grid">
+                <div class="chart-container span-2">
+                    <div class="chart-header">
+                        <h2>Revenue Trend</h2>
+                    </div>
+                    <canvas id="revenueTrendChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h2>Sales by Category</h2>
+                    </div>
+                    <canvas id="categorySalesChart"></canvas>
+                </div>
+                <div class="chart-container span-2">
+                    <div class="chart-header">
+                        <h2>Top Performing Products</h2>
+                    </div>
+                    <canvas id="topProductsChart"></canvas>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+    <script src="dataParser.js"></script>
+    <script src="charts.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
